@@ -1,0 +1,83 @@
+/* Shared app styles: header, drawer, bottom nav. Classes are prefixed kp- to avoid clashing with style.css */
+:root {
+    --kp-primary: #2d4b8e;
+    --kp-primary-dark: #243d75;
+    --kp-card: #eef3fb;
+    --kp-text: #1c2a44;
+    --kp-muted: #6b778c;
+    --kp-danger: #e53935;
+    --kp-border: #e6ebf3;
+    --kp-header-h: 56px;
+    --kp-nav-h: 64px;
+}
+
+body.kp-body {
+    margin: 0;
+    background: #fff;
+    color: var(--kp-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+.kp-body a { text-decoration: none; color: inherit; }
+.kp-body ion-icon { display: inline-block; }
+
+.kp-main {
+    padding: calc(var(--kp-header-h) + env(safe-area-inset-top, 0px) + 16px) 16px
+             calc(var(--kp-nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* Header */
+.kp-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--kp-primary); color: #fff;
+    padding-top: env(safe-area-inset-top, 0px);
+}
+.kp-header-inner {
+    height: var(--kp-header-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 8px; max-width: 640px; margin: 0 auto;
+}
+.kp-header-title { margin: 0; font-size: 17px; font-weight: 600; }
+.kp-icon-btn {
+    width: 44px; height: 44px; border: 0; background: none; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; cursor: pointer;
+}
+
+/* Drawer */
+.kp-drawer-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.kp-drawer {
+    position: fixed; top: 0; bottom: 0; left: 0; width: 280px; max-width: 80%; z-index: 210;
+    background: #fff; transform: translateX(-100%); transition: transform .25s;
+    padding-top: env(safe-area-inset-top, 0px);
+    display: flex; flex-direction: column;
+}
+body.kp-drawer-open .kp-drawer-overlay { opacity: 1; pointer-events: auto; }
+body.kp-drawer-open .kp-drawer { transform: translateX(0); }
+
+.kp-drawer-user { display: flex; align-items: center; gap: 12px; padding: 20px 16px; background: var(--kp-primary); color: #fff; }
+.kp-drawer-avatar { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.kp-drawer-name { font-weight: 600; font-size: 15px; }
+.kp-drawer-sub { font-size: 12px; opacity: .8; }
+.kp-drawer-links a { display: flex; align-items: center; gap: 14px; padding: 14px 18px; font-size: 15px; border-bottom: 1px solid var(--kp-border); }
+.kp-drawer-links ion-icon { font-size: 20px; color: var(--kp-primary); }
+.kp-drawer-links .kp-logout, .kp-drawer-links .kp-logout ion-icon { color: var(--kp-danger); }
+
+/* Bottom nav */
+.kp-bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+    background: #fff; border-top: 1px solid var(--kp-border);
+    display: flex; justify-content: space-around;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.kp-nav-item {
+    flex: 1; height: var(--kp-nav-h);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    color: var(--kp-muted); font-size: 11px;
+}
+.kp-nav-item ion-icon { font-size: 24px; }
+.kp-nav-item.active { color: var(--kp-primary); font-weight: 600; }
