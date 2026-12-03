@@ -25,20 +25,6 @@
         toast('Coming soon');
     });
 
-    // ---------- Hamburger Menu ----------
-    const btn = byId('kpMenuBtn');
-    const menu = byId('kpMenu');
-    const scrim = byId('kpScrim');
-
-    function setMenu(open) {
-        menu.hidden = !open;
-        scrim.hidden = !open;
-        btn.setAttribute('aria-expanded', String(open));
-    }
-    btn.addEventListener('click', () => setMenu(menu.hidden));
-    scrim.addEventListener('click', () => setMenu(false)); 
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-
     // ---------- View All / Show Less ----------
     const viewAll = byId('kpViewAll');
     if (viewAll) {
@@ -122,17 +108,24 @@
     }
 
     function rowHtml(s) {
+        const reflink = { 
+            WO: `view_work_order.php?id=${encodeURIComponent(s.id || '')}`, 
+            WR: `view_work_request.php?id=${encodeURIComponent(s.id || '')}`
+        }
+        
         return `
             <li class="kp-row">
-                <span class="kp-row-icon">
-                    <ion-icon name="${typeIcon[s.maintenance_type] || 'calendar-outline'}"></ion-icon>
-                </span>
-                <span class="kp-row-text">
-                    <strong>${esc(s.no)}</strong>
-                    <span>${esc(s.asset_name)}</span>
-                    <span class="kp-when">${esc(s.schedule_date)}</span>
-                </span>
-                <span class="kp-pill ${statusBadgeClass(s.status)}">${esc(s.status)}</span>
+                <a href="${reflink[s.maintenance_type]}" class="kp-row-link">
+                    <span class="kp-row-icon">
+                        <ion-icon name="${typeIcon[s.maintenance_type] || 'calendar-outline'}"></ion-icon>
+                    </span>
+                    <span class="kp-row-text">
+                        <strong>${esc(s.no)}</strong>
+                        <span>${esc(s.asset_name)}</span>
+                        <span class="kp-when">${esc(s.schedule_date)}</span>
+                    </span>
+                    <span class="kp-pill ${statusBadgeClass(s.status)}">${esc(s.status)}</span>
+                </a>
             </li>`;
     }
     
@@ -189,8 +182,12 @@
                 try {
                     const parsed = JSON.parse(raw);
                     const items = parsed.feedData || []; 
-                    renderSchedule(items);
-                    updateBadgesClass(items);
+                    const activeItems = items.filter(item=>{
+                        const status = String(item.status ?? '').trim().toLowerCase();
+                        return !status.includes('complete');
+                    });
+                    renderSchedule(activeItems);
+                    updateBadgesClass(activeItems);
                     } catch (err) {
                         console.error(err, raw);
                         list.innerHTML = '<li class="kp-row"><span class="kp-row-text">Failed to Load Schedule</span></li>';

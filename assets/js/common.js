@@ -9,7 +9,11 @@ function hideLoading() {
 }
 
 function hideMiniAlert() {
-    $("#miniAlert").removeClass("show");
+    const alert = $("#miniAlert");
+    alert.addClass("fade-out");
+    setTimeout(function() {
+        alert.removeClass("show fade-out");
+    }, 250);
 }
 
 function toggleDrawer() {

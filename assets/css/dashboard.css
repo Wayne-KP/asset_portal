@@ -16,6 +16,12 @@
     box-sizing: border-box; 
 }
 
+body.kp-dashboard-page .kp-header .goBack,
+body.kp-dashboard-page .kp-fab-home {
+    visibility: hidden;
+    pointer-events: none;
+}
+
 .kp-body {
     margin: 0;
     background: #dfe6f2;
@@ -87,17 +93,33 @@ ion-icon {
     inset: 0;
     z-index: 25;
     background: rgba(15, 25, 45, .35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+.kp-scrim.is-open {
+    opacity: 1;
+    pointer-events: auto;
 }
 .kp-menu {
-    position: absolute;
+    position: fixed;
     top: calc(52px + env(safe-area-inset-top, 0px));
-    left: 10px;
+    right: 10px;
     z-index: 30;
     min-width: 220px;
     background: var(--kp-card);
     border-radius: 14px;
     box-shadow: 0 10px 30px rgba(15, 25, 45, .22);
     overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.96);
+    transition: opacity .2s ease, transform .2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.kp-menu.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
 }
 .kp-menu[hidden], .kp-scrim[hidden], .kp-row[hidden] { 
     display: none; 
@@ -240,6 +262,7 @@ ion-icon {
     line-height: 1; 
     color: var(--kp-blue); 
     text-align: center; 
+    margin-right: 10px;
 }
 .kp-row-text { 
     flex: 1; 
@@ -268,6 +291,22 @@ ion-icon {
 }
 .badge-open        { background: #d1fae5; color: #15803d; }
 .badge-in-progress { background: #fef3c7; color: #b45309; }
+
+/* link section */
+.kp-row-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+.kp-row-link:hover,
+.kp-row-link:focus {
+    text-decoration: none;
+    color: inherit;
+}
 
 /* Collapsible extra rows */
 .kp-extra-wrap {
@@ -364,3 +403,30 @@ ion-icon {
     }
 }
 
+/* Home Floating Button */
+.kp-fab-home {
+    position: fixed;
+    right: 20px;
+    bottom: calc(75px + env(safe-area-inset-bottom, 0px));
+    width: 52px;
+    height: 52px;
+    background-color: var(--kp-primary, #1f5fd6);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(15, 25, 45, 0.3);
+    z-index: 999;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    text-decoration: none;
+}
+
+.kp-fab-home:hover {
+    transform: scale(1.08);
+    color: #ffffff;
+}
+
+.kp-fab-home ion-icon {
+    font-size: 24px;
+}

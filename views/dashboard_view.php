@@ -9,7 +9,7 @@
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
         <meta name="theme-color" content="#1f5fd6">
 
-        <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES); ?></title>
+        <title><?php echo htmlspecialchars("Asset Maintenance", ENT_QUOTES); ?></title>
         
         <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2" sizes="32x32">
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
@@ -17,29 +17,11 @@
         <link rel="manifest" href="__manifest.json">
     </head>
 
-    <body class="kp-body">
+    <!-- kp-dashboard-page for hide the arrow -->
+    <body class="kp-body kp-dashboard-page">
         <div class="kp-app" data-user-id="<?php echo htmlspecialchars($user['ID'] ?? '', ENT_QUOTES); ?>">
             <!-- Header -->
-            <header class="kp-header">
-                <button type="button" class="kp-icon-btn" id="kpMenuBtn" aria-label="Menu" area-expanded="false">
-                    <ion-icon name="menu-outline"></ion-icon>
-                </button>
-                <h1 class="kp-title"><?php echo htmlspecialchars($pageTitle, ENT_QUOTES); ?></h1>
-            </header>
-
-            <!-- Menu (hamburger) -->
-            <div class="kp-menu" id="kpMenu" hidden>
-                <div class="kp-menu-user">
-                    <strong><?php echo htmlspecialchars($userName, ENT_QUOTES); ?></strong>
-                    <?php if ($staffId): ?>
-                        <span><?php echo htmlspecialchars($staffId, ENT_QUOTES); ?></span>
-                    <?php endif; ?>
-                </div>
-                <a href="login.php?action=logout" class="kp-menu-link">
-                    <ion-icon name="log-out-outline"></ion-icon> Logout
-                </a>
-            </div>
-            <div class="kp-scrim" id="kpScrim" hidden></div>
+            <?php require __DIR__ . '/header_view.php'; ?>
 
             <main class="kp-main">
                 <!-- Action Menu Tiles -->
@@ -65,26 +47,14 @@
                     </div>
                     <ul class="kp-list" id="kpScheduleList"></ul>
                 </section>
-             </main>
+            </main>
 
-             <!-- Bottom Navigation Bar -->
-             <nav class="kp-nav" aria-label="Main">
-                <?php foreach ($navItems as $n): ?>
-                    <a href="<?php echo htmlspecialchars($n['href'], ENT_QUOTES); ?>"
-                       class="kp-nav-item<?php echo $n['key'] === $activeTab ? ' is-active' : ''; ?>"
-                       <?php echo $n['key'] === $activeTab ? 'aria-current="page"' : ''; ?>
-                    >
-                        <ion-icon name="<?php echo htmlspecialchars($n['icon'], ENT_QUOTES); ?>"></ion-icon>
-                        <span><?php echo htmlspecialchars($n['label'], ENT_QUOTES); ?></span>
-                    </a>
-                <?php endforeach; ?>
-             </nav>
-             <div class="kp-toast" id="kpToast" role="status" aria-live="polite"></div>
+            <!-- Bottom Nav Bar -->
+            <?php require dirname(__DIR__) . '/bottom_nav_bar.php'; ?>
         </div>
         
         <script>const API_Asset = <?php echo json_encode(API_ASSET); ?>;</script>
         <script src="assets/js/lib/jquery-3.4.1.min.js"></script>
-        <script type="module" src="https://unpkg.com/ionicons@5.0.0/dist/ionicons/ionicons.js"></script>
         <script src="assets/js/pwa.js"></script>
         <script src="<?php echo asset('assets/js/pages/dashboard.js'); ?>"></script>
     </body>

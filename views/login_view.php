@@ -35,7 +35,7 @@
             class="bg-full d-flex align-items-center justify-content-center"
             style="background: url('assets/img/login_screen.jpg'); background-size: cover;">
 
-            <div class="login-form text-center w-100 px-4" style="max-w idth:400px;">
+            <div class="login-form text-center w-100 px-4" style="max-width:400px;">
                 <!-- loader -->
                 <?php require 'loading.php'; ?>
                 <!-- Form -->
@@ -47,7 +47,7 @@
                     <p class="text-white mb-4" style="font-size: 14px;">
                         Site Attendance
                     </p>
-                    <form method="POST" action="login.php" onsubmit="showLoading()">
+                    <form id="loginFormElement" method="POST" action="login.php" onsubmit="handleLogin(event)">
                         <!-- Email -->
                         <div class="form-group">
                             <div class="input-group">

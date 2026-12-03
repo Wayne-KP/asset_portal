@@ -25,6 +25,15 @@ $(document).ready(function () {
     });
 });
 
+function handleLogin(e){
+    e.preventDefault();
+    showLoading();
+
+    setTimeout(function(){
+        document.getElementById("loginFormElement").submit();
+    },1000);
+}
+
 function togglePassword() {
     const pwd = document.getElementById("password");
     const icon = document.getElementById("eyeIcon");

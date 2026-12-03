@@ -1,10 +1,17 @@
+// Fixing some function to cause error
+// Can delete if want to fix it
+// At part tooltip and owlcarousel
 ///////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////
+// Comment out first due to no service-worker.js found
+// This is for offline PWA features
 // Service Workers
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('service-worker.js')
-        .then(reg => console.log('service worker registered'))
-        .catch(err => console.log('service worker not registered - there is an error.', err));
-}
+// if ('serviceWorker' in navigator) {
+//     navigator.serviceWorker.register('service-worker.js')
+//         .then(reg => console.log('service worker registered'))
+//         .catch(err => console.log('service worker not registered - there is an error.', err));
+// }
 ///////////////////////////////////////////////////////////////////////////
 
 
@@ -95,9 +102,16 @@ else {
 
 ///////////////////////////////////////////////////////////////////////////
 // Tooltip
+// New code
 $(function () {
-    $('[data-toggle="tooltip"]').tooltip()
-})
+    if ($.fn.tooltip) {
+        $('[data-toggle="tooltip"]').tooltip();
+    }
+});
+
+// $(function () {
+//     $('[data-toggle="tooltip"]').tooltip()
+// })
 ///////////////////////////////////////////////////////////////////////////
 
 
@@ -159,73 +173,75 @@ $("body").on("click", ".stepper-down", function () {
 ///////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////
-// Owl Carousel
-$('.carousel-full').owlCarousel({
-    loop: true,
-    margin: 0,
-    nav: false,
-    items: 1,
-    dots: false,
-});
-$('.carousel-single').owlCarousel({
-    stagePadding: 30,
-    loop: true,
-    margin: 16,
-    nav: false,
-    dots: false,
-    responsiveClass: true,
-    responsive: {
-        0: {
-            items: 1,
-        },
-        768: {
-            items: 3,
+// Owl Carousel 
+// Here adding a if function
+if($.fn.owlCarousel){
+    $('.carousel-full').owlCarousel({
+        loop: true,
+        margin: 0,
+        nav: false,
+        items: 1,
+        dots: false,
+    });
+    $('.carousel-single').owlCarousel({
+        stagePadding: 30,
+        loop: true,
+        margin: 16,
+        nav: false,
+        dots: false,
+        responsiveClass: true,
+        responsive: {
+            0: {
+                items: 1,
+            },
+            768: {
+                items: 3,
+            }
         }
-    }
 
-});
-$('.carousel-multiple').owlCarousel({
-    stagePadding: 32,
-    loop: true,
-    margin: 16,
-    nav: false,
-    items: 2,
-    dots: false,
-    responsiveClass: true,
-    responsive: {
-        0: {
-            items: 2,
-        },
-        768: {
-            items: 4,
+    });
+    $('.carousel-multiple').owlCarousel({
+        stagePadding: 32,
+        loop: true,
+        margin: 16,
+        nav: false,
+        items: 2,
+        dots: false,
+        responsiveClass: true,
+        responsive: {
+            0: {
+                items: 2,
+            },
+            768: {
+                items: 4,
+            }
         }
-    }
-});
-$('.carousel-small').owlCarousel({
-    stagePadding: 32,
-    loop: true,
-    margin: 16,
-    nav: false,
-    items: 5,
-    dots: false,
-    responsiveClass: true,
-    responsive: {
-        0: {
-            items: 5,
-        },
-        768: {
-            items: 8,
+    });
+    $('.carousel-small').owlCarousel({
+        stagePadding: 32,
+        loop: true,
+        margin: 16,
+        nav: false,
+        items: 5,
+        dots: false,
+        responsiveClass: true,
+        responsive: {
+            0: {
+                items: 5,
+            },
+            768: {
+                items: 8,
+            }
         }
-    }
-});
-$('.carousel-slider').owlCarousel({
-    loop: true,
-    margin: 8,
-    nav: false,
-    items: 1,
-    dots: true,
-});
-
+    });
+    $('.carousel-slider').owlCarousel({
+        loop: true,
+        margin: 8,
+        nav: false,
+        items: 1,
+        dots: true,
+    });
+}
 ///////////////////////////////////////////////////////////////////////////
 
 
