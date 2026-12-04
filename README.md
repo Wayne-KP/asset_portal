@@ -1,1 +1,0 @@
-# kp_asset_app
