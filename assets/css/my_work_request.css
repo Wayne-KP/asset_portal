@@ -1,0 +1,202 @@
+/* Filter button bar */
+.kp-filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.kp-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.kp-filter-btn {
+    flex: 1;
+    min-width: fit-content;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--kp-line, #e2e8f0);
+    background: #fff;
+    color: var(--kp-muted, #64748b);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.kp-filter-btn.is-active {
+    font-weight: 700;
+}
+
+.kp-filter-btn[data-filter="all"].is-active {
+    background: #111184;
+    color: #e0ecff;
+    border-color: #1f5fd6;
+    box-shadow: 0 4px 10px rgba(31, 95, 214, 0.3);
+}
+
+.kp-filter-btn[data-filter="open"].is-active {
+    background: #1ea9ff;
+    color: #e0ecff;
+    border-color: #aec8ff;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.kp-filter-btn[data-filter="in progress"].is-active {
+    background: #b45309;
+    color: #fef3c7;
+    border-color: #f59e0b;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+}
+
+.kp-filter-btn[data-filter="complete"].is-active {
+    background: #10b981;
+    color: #d1fae5;
+    border-color: #10b981;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+.wr-item {
+    position: relative;
+    background: #ffffff !important;
+    border-radius: 14px;
+    padding: 14px 16px 14px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    border: 1px solid #edf2f7;
+    overflow: hidden;
+}
+
+/* Left colored vertical bar */
+.wr-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 6px;
+    border-radius: 10px 6px 6px 10px;
+    background: #cbd5e1;
+}
+.wr-item.badge-open::before {
+    background: #1d4ed8;
+}
+.wr-item.badge-in-progress::before {
+    background: #f59e0b;
+}
+.wr-item.badge-complete::before {
+    background: #10b981;
+}
+
+/* link section */
+.wr-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+.wr-link:hover,
+.wr-link:focus {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Optional active tap feedback on mobile */
+.wr-item:active {
+    transform: scale(0.985);
+    transition: transform 0.1s ease;
+}
+
+/* Left Info Section */
+.wr-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.wr-no {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+}
+.wr-asset {
+    font-size: 13px;
+    color: #64748b;
+}
+.wr-issue {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+.wr-date {
+    font-size: 12px;
+    color: #1e293b;
+    margin-top: 2px;
+}
+/* Right Badges & Chevron */
+.wr-end {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.wr-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+/* Status Pill */
+.kp-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 12px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.kp-status.badge-open {
+    background: #e0ecff;
+    color: #2563eb;
+}
+.kp-status.badge-in-progress {
+    background: #fef3c7;
+    color: #b45309;
+}
+.kp-status.badge-complete {
+    background: #d1fae5;
+    color: #15803d;
+}
+/* Priority Pill */
+.kp-priority {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 12px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.priority-high {
+    background: #fee2e2;
+    color: #dc2626;
+}
+.priority-normal{
+    background: #e0ecff;
+    color: #1d4ed8;
+}
+
+.priority-low {
+    background: #d1fae5;
+    color: #15803d;
+}
