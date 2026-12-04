@@ -14,6 +14,7 @@
         <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2" sizes="32x32">
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
+        <link rel="stylesheet" href="<?php echo asset('assets/css/qr_scanner.css'); ?>">
         <link rel="manifest" href="__manifest.json">
     </head>
 
@@ -27,7 +28,7 @@
                 <!-- Action Menu Tiles -->
                 <section class="kp-tiles" aria-label="Quick Actions">
                     <?php foreach($tiles as $t): ?>
-                        <a href="<?php echo htmlspecialchars($t['href'], ENT_QUOTES); ?>" class="kp-tile">
+                        <a href="<?php echo htmlspecialchars($t['href'], ENT_QUOTES); ?>" class="kp-tile"<?php if (!empty($t['action'])): ?> data-action="<?php echo htmlspecialchars($t['action'], ENT_QUOTES); ?>"<?php endif; ?>>
                             <?php if (!empty($t['type'])): ?>
                                 <span class="kp-badge" data-type="<?php echo htmlspecialchars($t['type'], ENT_QUOTES); ?>" hidden>0</span>
                             <?php endif; ?>
@@ -56,6 +57,8 @@
         <script>const API_Asset = <?php echo json_encode(API_ASSET); ?>;</script>
         <script src="assets/js/lib/jquery-3.4.1.min.js"></script>
         <script src="assets/js/pwa.js"></script>
+        <script src="assets/js/lib/jsQR.js"></script>
+        <script src="<?php echo asset('assets/js/pages/qr_scanner.js'); ?>"></script>
         <script src="<?php echo asset('assets/js/pages/dashboard.js'); ?>"></script>
     </body>
 </html>

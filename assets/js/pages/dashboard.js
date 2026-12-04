@@ -20,7 +20,7 @@
     // Links still pointing to '#' are pages not build yet
     document.addEventListener('click', (e) => {
         const a = e.target.closest('a[href="#"]');
-        if (!a) return;
+        if (!a || a.dataset.action) return; // action tiles (e.g. scan-qr) have their own handler
         e.preventDefault();
         toast('Coming soon');
     });

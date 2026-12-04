@@ -13,7 +13,7 @@ $activeTab = "home"; // 1st active tab when load page
 // Quick-action tiles ('badge' = red counter)
 $tiles = [
     ["label" => "Assets",           "icon" => "cube-outline",       "href" => "asset_list.php"              , "type" => null],
-    ["label" => "Scan QR Code",     "icon" => "qr-code-outline",    "href" => "#"                           , "type" => null],
+    ["label" => "Scan QR Code",     "icon" => "qr-code-outline",    "href" => "#"                           , "type" => null, "action" => "scan-qr"],
     ["label" => "Work Order",       "icon" => "calendar-outline",   "href" => "my_work_order.php"           , "type" => "WO"],
     ["label" => "Work Request",     "icon" => "construct-outline",  "href" => "my_work_request.php"         , "type" => "WR"],
 ];
