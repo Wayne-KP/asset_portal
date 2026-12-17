@@ -14,8 +14,8 @@
         <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2" sizes="32x32">
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
-        <link rel="stylesheet" href="<?php echo asset('assets/css/qr_scanner.css'); ?>">
-        <link rel="manifest" href="__manifest.json">
+        <link rel="stylesheet" href="<?php echo asset('assets/css/error_notification.css'); ?>">
+        <link rel="manifest" href="manifest.json">
     </head>
 
     <!-- kp-dashboard-page for hide the arrow -->
@@ -43,7 +43,7 @@
                 <!-- Upcoming Schedules -->
                 <section class="kp-schedule" id="kpSchedule" data-visible="<?php echo (int)$scheduleVisible; ?>">
                     <div class="kp-section-head">
-                        <h2>Upcoming Schedule</h2>
+                        <h2>Upcoming Schedule <span id="kpScheduleCount" class="kp-schedule-count"></span></h2>
                         <button type="button" class="kp-link-btn" id="kpViewAll" hidden>View All</button>
                     </div>
                     <ul class="kp-list" id="kpScheduleList"></ul>
@@ -57,8 +57,7 @@
         <script>const API_Asset = <?php echo json_encode(API_ASSET); ?>;</script>
         <script src="assets/js/lib/jquery-3.4.1.min.js"></script>
         <script src="assets/js/pwa.js"></script>
-        <script src="assets/js/lib/jsQR.js"></script>
-        <script src="<?php echo asset('assets/js/pages/qr_scanner.js'); ?>"></script>
         <script src="<?php echo asset('assets/js/pages/dashboard.js'); ?>"></script>
+        <script src="<?php echo asset('assets/js/error_notification.js'); ?>"></script>
     </body>
 </html>

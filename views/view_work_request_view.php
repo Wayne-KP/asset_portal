@@ -15,7 +15,8 @@
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
         <link rel="stylesheet" href="<?php echo asset('assets/css/view_work_request.css'); ?>">
-        <link rel="manifest" href="__manifest.json">
+        <link rel="stylesheet" href="<?php echo asset('assets/css/error_notification.css'); ?>">
+        <link rel="manifest" href="manifest.json">
     </head>
 
    <body class="kp-body">
@@ -92,7 +93,7 @@
                 <!-- Hidden Remark Section (For In Progress Only) (Display only for Complete) -->
                 <div id="kpRemarkContainer" class="kp-remark-container">
                     <label for="kpRemarkText" class="kp-card-photo-title">
-                        Remarks
+                        Remarks <span class="kp-required">*</span>
                     </label>
                     <textarea id="kpRemarkText" class="kp-remark-textarea" rows="5" placeholder="Enter work description or remarks here..."></textarea>
                 </div>
@@ -128,6 +129,7 @@
         <script>const API_Asset = <?php echo json_encode(API_ASSET ?? ''); ?>;</script>
         <script src="assets/js/lib/jquery-3.4.1.min.js"></script>
         <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script src="<?php echo asset('assets/js/error_notification.js'); ?>"></script>
         <script src="<?php echo asset('assets/js/pages/view_work_request.js'); ?>?v=<?php echo time(); ?>"></script>
     </body>
 </html>

@@ -39,7 +39,7 @@
                             renderCompleteWorkRequestDetails(item)
                         }
                     } else {
-                        console.warn('Work request not found');
+                        showErrorNotification('Work request not found');
                     }
                 } catch (err) {
                     console.error('JSON Parse error:', err, raw);
@@ -194,7 +194,7 @@
                 if (parsed.success || parsed.updated > 0) {
                     window.location.href = targetHref;
                 } else {
-                    console.error('Error updating status: ' + (parsed.error ? parsed.error.text : 'Unknown error'));
+                    showErrorNotification('Error updating status: ' + (parsed.error ? parsed.error.text : 'Unknown error'));
                 }
             },
             error: function(xhr, status, error) {
@@ -229,8 +229,8 @@
 
         const remarkText = $('#kpRemarkText').val().trim();
         if (!remarkText) {
-            alert('Please enter remarks or description before submitting.');
-            $('#kpRemarkText').focus();
+            showErrorNotification('Please enter remarks or description before submitting.');
+            $('#kpRemarkText').addClass('is-error').focus();
             return;
         }
 
@@ -259,8 +259,8 @@
         const remarkText = $('#kpRemarkText').val().trim();
 
         if (!remarkText) {
-            alert('Please enter remarks or description.');
-            $('#kpRemarkText').focus();
+            showErrorNotification('Please enter remarks or description.');
+            $('#kpRemarkText').addClass('is-error').focus();
             return;
         }
 
@@ -276,7 +276,7 @@
         if (totalSize > MAX_TOTAL_SIZE) {
             const sizeInMB = (totalSize / (1024 * 1024)).toFixed(2);
             const errorMsg = `Total photo size (${sizeInMB} MB) exceeds the 200MB limit. Please remove some photos.`;
-            alert(errorMsg);
+            showErrorNotification(errorMsg);
             return;
         }
 
@@ -316,12 +316,12 @@
                     if (parsedStatus.success || parsedStatus.updated > 0) {
                         window.location.href = confirmUrl;
                     } else {
-                        alert('Error updating status: ' + (parsedStatus.error ? parsedStatus.error.text : 'Unknown error'));
+                        showErrorNotification('Error updating status: ' + (parsedStatus.error ? parsedStatus.error.text : 'Unknown error'));
                         resetButtons();
                     }
                 },
                 error: function(xhr, status, err) {
-                    alert('Failed to update work request status.');
+                    showErrorNotification('Failed to update work request status.');
                     resetButtons();
                 }
             });
@@ -406,12 +406,12 @@
                                     index++;
                                     uploadNextFile(); // Proceed to next file in queue
                                 } else {
-                                    alert('Server rejected file #' + (index + 1) + '. Status update cancelled.');
+                                    showErrorNotification('Server rejected file #' + (index + 1) + '. Status update cancelled.');
                                     resetButtons();
                                 }
                             },
                             error: function(xhr, status, err) {
-                                alert('Network error uploading file #' + (index + 1) + '. Status update cancelled.');
+                                showErrorNotification('Network error uploading file #' + (index + 1) + '. Status update cancelled.');
                                 resetButtons();
                             }
                         });
@@ -422,6 +422,13 @@
                 updateStatus();
             }
         }, 2000);
+    });
+
+    // Remove the red border as soon as the user starts typing
+    $('#kpRemarkText').on('input', function () {
+        if ($(this).val().trim()) {
+            $(this).removeClass('is-error');
+        }
     });
 
     // Handle Cancel click to revert back to the original single button
@@ -655,7 +662,7 @@
 
             // Validation for the file size
             if (files[i].size > 10 * 1024 * 1024) {
-                alert('One or more files exceed the 10MB limit.');
+                showErrorNotification('One or more files exceed the 10MB limit.');
                 return;
             }
             

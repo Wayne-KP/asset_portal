@@ -217,6 +217,7 @@ ion-icon {
 /* Schedule */
 .kp-schedule { 
     margin-top: 22px; 
+    margin-bottom: 20px;
 }
 .kp-section-head {
     display: flex;
@@ -426,32 +427,4 @@ ion-icon {
     .kp-tile, .kp-toast { 
         transition: none; 
     }
-}
-
-/* Home Floating Button */
-.kp-fab-home {
-    position: fixed;
-    right: 20px;
-    bottom: calc(75px + env(safe-area-inset-bottom, 0px));
-    width: 52px;
-    height: 52px;
-    background-color: var(--kp-primary, #1f5fd6);
-    color: #ffffff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 16px rgba(15, 25, 45, 0.3);
-    z-index: 999;
-    transition: transform 0.2s ease, background-color 0.2s ease;
-    text-decoration: none;
-}
-
-.kp-fab-home:hover {
-    transform: scale(1.08);
-    color: #ffffff;
-}
-
-.kp-fab-home ion-icon {
-    font-size: 24px;
 }

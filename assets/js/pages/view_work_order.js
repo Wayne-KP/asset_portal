@@ -150,7 +150,7 @@
                 });
             },
             error: function (xhr, status, error) {
-                console.error(`Failed to load photos for checklist ${cllId}:`, status, error);
+                showErrorNotification(`Failed to load photos for checklist ${cllId}:`, status, error);
             }
         });
     }
@@ -306,7 +306,7 @@
                                 $drawer.stop(true, false).slideUp(150);
                             }
                             updateCounter();
-                            if (errorMsg) alert(errorMsg);
+                            if (errorMsg) showErrorNotification(errorMsg);
                         }
 
                         // Make a delay after the spinner finish loading
@@ -442,12 +442,11 @@
                     loadChecklistPhotos(cllId);
                 } else {
                     const errMsg = res?.error?.text || 'Failed to upload photo.';
-                    alert(errMsg);
+                    showErrorNotification(errMsg);
                 }
             },
             error: function (xhr, status, error) {
-                console.error('Photo upload failed:', status, error, xhr.responseText);
-                alert('An error occurred while uploading the photo. Please try again.');
+                showErrorNotification('An error occurred while uploading the photo. Please try again.');
             },
             complete: function () {
                 $uploadBtn.prop('disabled', false).html(originalBtnHtml);
@@ -496,13 +495,13 @@
                 } else {
                     $btn.prop('disabled', false).css('pointer-events', 'auto');
                     $card.css('opacity', '1');
-                    alert('Failed to delete photo.');
+                    showErrorNotification('Failed to delete photo.');
                 }
             },
             error: function (xhr, status, error) {
                 $btn.prop('disabled', false).css('pointer-events', 'auto');
                 $card.css('opacity', '1');
-                alert('Error deleting photo. Please try again.');
+                showErrorNotification('Error deleting photo. Please try again.');
             }
         });
     });
@@ -542,6 +541,9 @@
         if (!remarksField || !remarksCounter) return;
         const currentLength = remarksField.value.length;
         remarksCounter.textContent = `${currentLength}/${maxLength}`;
+        if (remarksField.value.trim()) {
+            remarksField.classList.remove('is-error');
+        }
     }
 
     if(remarksField && remarksCounter){
@@ -624,10 +626,14 @@
         const originalHtml = $btn.html();
 
         if (remarkText.length === 0) {
-            alert('Please enter remarks before saving.');
-            if (remarksField) remarksField.focus();
+            if (remarksField) {
+                remarksField.classList.add('is-error');
+                remarksField.focus();
+            }
+            showErrorNotification('Please enter remarks before saving.');
             return;
         }
+        if (remarksField) remarksField.classList.remove('is-error');
 
         // Disable Save Remarks button with spinner
         $btn.prop('disabled', true).css('pointer-events', 'none').html(`
@@ -674,14 +680,14 @@
                         if (currentItem) currentItem.remark = remarkText;
                         alert('Remarks saved successfully!');
                     } else {
-                        alert('Error saving remarks: ' + (res.error ? res.error.text : 'Unknown error'));
+                        showErrorNotification('Error saving remarks: ' + (res.error ? res.error.text : 'Unknown error'));
                     }
                 }, 1000);
             },
             error: function(xhr, status, error) {
                 setTimeout(() => {
                     unlockAll();
-                    alert('An error occurred while saving remarks. Please try again.');
+                    showErrorNotification('An error occurred while saving remarks. Please try again.');
                 }, 1000);
             }
         });
@@ -699,22 +705,26 @@
 
         // Check whether remarks length is > 0
         if (remarkText.length === 0) {
-            alert('Please enter remarks before submitting.');
-            if (remarksField) remarksField.focus();
+            if (remarksField) {
+                remarksField.classList.add('is-error');
+                remarksField.focus();
+            }
+            showErrorNotification('Please enter remarks before submitting.');
             return;
         }
+        if (remarksField) remarksField.classList.remove('is-error');
 
         // Check whether all checklist items are checked
         const totalChecks = container ? container.querySelectorAll('input[type="checkbox"]').length : 0;
         const checkedCount = container ? container.querySelectorAll('input[type="checkbox"]:checked').length : 0;
 
         if (totalChecks === 0) {
-            alert('No checklist items found to complete.');
+            showErrorNotification('No checklist items found to complete.');
             return;
         }
 
         if (checkedCount < totalChecks) {
-            alert(`Please complete all checklist items before submitting (${checkedCount}/${totalChecks} completed).`);
+            showErrorNotification(`Please complete all checklist items before submitting (${checkedCount}/${totalChecks} completed).`);
             return;
         }
 
@@ -778,14 +788,14 @@
                         window.location.href = `complete_work.php?id=${encodeURIComponent(amId)}`;
                     } else {
                         unlockAll();
-                        alert('Error submitting work order: ' + (res.error ? res.error.text : 'Unknown error'));
+                        showErrorNotification('Error submitting work order: ' + (res.error ? res.error.text : 'Unknown error'));
                     }
                 }, 1000);
             },
             error: function(xhr, status, error) {
                 setTimeout(() => {
                     unlockAll();
-                    alert('An error occurred while submitting work order. Please try again.');
+                    showErrorNotification('An error occurred while submitting work order. Please try again.');
                 }, 1000);
             }
         });

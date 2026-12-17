@@ -15,21 +15,11 @@
         <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2" sizes="32x32">
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="assets/css/style.css?v=<?php echo time(); ?>">
-        <link rel="manifest" href="__manifest.json">
+        <link rel="stylesheet" href="assets/css/error_notification.css?v=<?php echo time(); ?>">
+        <link rel="manifest" href="manifest.json">
     </head>
 
     <body style="height: 100%; margin: 0;">
-        <div id="miniAlert" class="mini-alert <?php echo $errorMessage ? 'show' : ''; ?>">
-            <?php if ($errorMessage): ?>
-                <span style="flex: 1;">
-                    <?php echo htmlspecialchars($errorMessage, ENT_QUOTES); ?>
-                </span>
-                <button class="mini-alert-ok" onclick="hideMiniAlert()">
-                    OK
-                </button>
-            <?php endif; ?>
-        </div>
-
         <!-- App Capsule -->
         <div id="appCapsule"
             class="bg-full d-flex align-items-center justify-content-center"
@@ -51,12 +41,12 @@
                         <!-- Email -->
                         <div class="form-group">
                             <div class="input-group">
-                                <input type="text" name="email" id="email" class="form-control" placeholder="User ID" value="<?php echo htmlspecialchars($emailValue, ENT_QUOTES); ?>">
+                                <input type="text" name="email" id="email" class="form-control <?php echo !empty($errorMessage) ? 'is-error' : ''; ?>" placeholder="User ID" value="<?php echo htmlspecialchars($emailValue, ENT_QUOTES); ?>">
                             </div>
                         </div>
                         <!-- Password -->
                         <div class="form-group position-relative">
-                            <input type="password" name="password" id="password" class="form-control pr-5" placeholder="Password">
+                            <input type="password" name="password" id="password" class="form-control pr-5 <?php echo !empty($errorMessage) ? 'is-error' : ''; ?>" placeholder="Password">
                             <span id="passwordEyeToggle" onclick="togglePassword()" class="d-flex align-items-center justify-content-center text-white" style="position:absolute; right:10px; top:0; height:100%; cursor:pointer; display:none;">
                                 <ion-icon id="eyeIcon" name="eye-off-outline"></ion-icon>
                             </span>
@@ -75,6 +65,14 @@
         <script src="assets/js/base.js"></script>
         <script src="assets/js/common.js?v=<?php echo time(); ?>"></script>
         <script src="assets/js/pwa.js"></script>
+        <script src="assets/js/error_notification.js?v=<?php echo time(); ?>"></script>
+        <?php if (!empty($errorMessage)): ?>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                showErrorNotification(<?php echo json_encode($errorMessage); ?>);
+            });
+        </script>
+        <?php endif; ?>
         <script src="assets/js/pages/login.js?v=<?php echo time(); ?>"></script>
     </body>
 </html>

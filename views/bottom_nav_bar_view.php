@@ -2,11 +2,6 @@
     $currentActive = $activeTab ?? '';
 ?>
 
-<!-- Floating Home Button -->
-<a href="dashboard.php" class="kp-fab-home" aria-label="Home">
-    <ion-icon name="home-sharp"></ion-icon>
-</a>
-
 <!-- Bottom Navigation Bar -->
 <nav class="kp-nav" aria-label="Main">
     <?php foreach ($navItems as $n): ?>
@@ -30,7 +25,9 @@
 <div class="kp-toast" id="kpToast" role="status" aria-live="polite"></div>
 
 <?php if (empty($GLOBALS['kpScannerLoaded'])): $GLOBALS['kpScannerLoaded'] = true; ?>
+    <link rel="stylesheet" href="<?php echo asset('assets/css/error_notification.css'); ?>">
     <link rel="stylesheet" href="<?php echo asset('assets/css/qr_scanner.css'); ?>">
     <script src="assets/js/lib/jsQR.js"></script>
+    <script src="<?php echo asset('assets/js/error_notification.js'); ?>"></script>
     <script src="<?php echo asset('assets/js/pages/qr_scanner.js'); ?>"></script>
 <?php endif; ?>

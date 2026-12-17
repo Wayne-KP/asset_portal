@@ -28,7 +28,7 @@
             success: function (raw) {
                 const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
                 const item = parsed?.feedData || null;
-                
+
                 if (item) {
                     $('#wrAssetId').val(item.id || assetId);
 
@@ -95,7 +95,7 @@
                         return;
                     }
                     const defaultPlaceholder = $input.data('default-name') || 'Select Assignee...';
-                    $input.attr('placeholder', defaultPlaceholder).prop('disabled', false);   
+                    $input.attr('placeholder', defaultPlaceholder).prop('disabled', false);
                     renderSubconOptions();
                 } catch (err) {
                     console.error('Failed to parse subcon list:', err, raw);
@@ -203,6 +203,7 @@
         $('#wrAssignedTo').val(subconId);
         $('#wrSelectInput').val(subconName);
 
+        $('#wrSelectTrigger').removeClass('is-error');
         $('#wrSelectOptions .kp-select-option').removeClass('is-selected');
         $(this).addClass('is-selected');
         $('#wrSelectDropdown').slideUp(150);
@@ -224,6 +225,9 @@
     if (titleField && titleCounter) {
         titleField.addEventListener('input', function () {
             titleCounter.textContent = `${this.value.length}/250`;
+            if (this.value.trim()) {
+                this.classList.remove('is-error');
+            }
         });
     }
 
@@ -266,20 +270,20 @@
 
         $('body').append(modalHtml);
 
-        $('#kpCloseZoom, #kpImageZoomModal').on('click', function(e) {
+        $('#kpCloseZoom, #kpImageZoomModal').on('click', function (e) {
             if (e.target.id === 'kpImageZoomModal' || e.target.id === 'kpCloseZoom') {
                 $('#kpImageZoomModal').remove();
             }
         });
     }
 
-    $(document).on('click', '.kp-thumb-card.clickable-preview', function(e) {
+    $(document).on('click', '.kp-thumb-card.clickable-preview', function (e) {
         if ($(e.target).closest('.kp-thumb-remove').length > 0) return;
 
         const fileUrl = $(this).attr('data-file-url');
         const fileName = $(this).attr('data-filename') || '';
         const lowerName = fileName.toLowerCase();
-        
+
         const isImage = lowerName.endsWith('.jpg') || lowerName.endsWith('.jpeg') || lowerName.endsWith('.png') || lowerName.endsWith('.gif') || lowerName.endsWith('.webp');
 
         if (isImage && fileUrl) {
@@ -315,34 +319,34 @@
 
     function updateFileInfo(files) {
         const newFilesAdded = [];
-        
+
         for (let i = 0; i < files.length; i++) {
             const f = files[i];
 
             if (f.size > 10 * 1024 * 1024) {
-                alert(`"${f.name}" exceeds the 10MB per-photo limit.`);
+                showErrorNotification(`"${f.name}" exceeds the 10MB per-photo limit.`);
                 return;
             }
-            
+
             var isDuplicate = currentFiles.some(existing => existing.name === f.name && existing.size === f.size);
             if (!isDuplicate) {
                 currentFiles.push(f);
                 newFilesAdded.push({ file: f, index: currentFiles.length - 1 });
             }
         }
-        
+
         var dataTransfer = new DataTransfer();
         currentFiles.forEach(file => dataTransfer.items.add(file));
         $('#kpWrFileInput')[0].files = dataTransfer.files;
-    
+
         var $grid = $('.kp-attachments-grid');
-    
+
         newFilesAdded.forEach(item => {
             const file = item.file;
             const index = item.index;
             var fileNameLower = file.name.toLowerCase();
             var isImage = file.type.startsWith('image/') || fileNameLower.endsWith('.jpg') || fileNameLower.endsWith('.jpeg') || fileNameLower.endsWith('.png') || fileNameLower.endsWith('.gif') || fileNameLower.endsWith('.webp');
-            
+
             let cardHtml = '';
             if (isImage) {
                 const imageUrl = URL.createObjectURL(file);
@@ -401,16 +405,19 @@
 
         // Validation
         if (!title) {
-            alert('Please enter a title or issue description.');
-            if (titleField) titleField.focus();
+            showErrorNotification('Please enter a title or issue description.');
+            $('#wrTitle').addClass('is-error').focus();
             return;
         }
+        $('#wrTitle').removeClass('is-error');
 
         if (!assignedTo) {
-            alert('Please select an assignee from the dropdown.');
+            $('#wrSelectTrigger').addClass('is-error');
+            showErrorNotification('Please select an assignee from the dropdown.');
             $('#wrSelectTrigger').focus();
             return;
         }
+        $('#wrSelectTrigger').removeClass('is-error');
 
         const MAX_TOTAL_SIZE = 200 * 1024 * 1024;
         let totalSize = 0;
@@ -422,7 +429,7 @@
 
         if (totalSize > MAX_TOTAL_SIZE) {
             const sizeInMB = (totalSize / (1024 * 1024)).toFixed(2);
-            alert(`Total photo size (${sizeInMB} MB) exceeds the 200MB limit. Please remove some photos.`);
+            showErrorNotification(`Total photo size (${sizeInMB} MB) exceeds the 200MB limit. Please remove some photos.`);
             return;
         }
 
@@ -456,7 +463,7 @@
                 success: function (res) {
                     const parsed = typeof res === 'string' ? JSON.parse(res) : res;
                     if (parsed?.error) {
-                        alert(parsed.error.text || 'Failed to create work request.');
+                        showErrorNotification(parsed.error.text || 'Failed to create work request.');
                         resetButtons();
                         return;
                     }
@@ -540,12 +547,12 @@
                                             index++;
                                             uploadNextFile();
                                         } else {
-                                            alert(parsedfRes?.error?.text || ('Server rejected file #' + (index + 1) + '.'));
+                                            showErrorNotification(parsedfRes?.error?.text || ('Server rejected file #' + (index + 1) + '.'));
                                             resetButtons();
                                         }
                                     },
                                     error: function () {
-                                        alert('Network error uploading file #' + (index + 1) + '.');
+                                        showErrorNotification('Network error uploading file #' + (index + 1) + '.');
                                         resetButtons();
                                     }
                                 });
@@ -558,13 +565,13 @@
                 },
                 error: function (xhr, status, error) {
                     console.warn('Could not create work request:', status, error);
-                    alert('An error occurred while submitting work request.');
+                    showErrorNotification('An error occurred while submitting work request.');
                     resetButtons();
                 }
             });
         }, 1500);
     });
-    
+
     // Header Back Button
     $('.goBack').off('click').on('click', function (e) {
         e.preventDefault();

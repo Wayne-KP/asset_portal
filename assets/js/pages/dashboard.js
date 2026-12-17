@@ -16,15 +16,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
     }
-
-    // Links still pointing to '#' are pages not build yet
-    document.addEventListener('click', (e) => {
-        const a = e.target.closest('a[href="#"]');
-        if (!a) return;
-        e.preventDefault();
-        toast('Coming soon');
-    });
-
+    
     // ---------- View All / Show Less ----------
     const viewAll = byId('kpViewAll');
     if (viewAll) {
@@ -133,6 +125,12 @@
         const list = byId('kpScheduleList');
         const viewAll = byId('kpViewAll');
         const visible = parseInt(byId('kpSchedule').dataset.visible, 10) || 3;
+        const countEl = byId('kpScheduleCount');
+        if (countEl) {
+            const total = items.length;
+            countEl.textContent = `(${total > 99 ? '99+' : total})`;
+        }
+
         // Empty List
         if (!items.length) {
             list.innerHTML = '<li class="kp-row"><span class="kp-row-text">No Upcoming Schedule</span></li>';
@@ -140,17 +138,33 @@
             return;
         }
 
-        // View All Handler
-        if(viewAll) {
-            viewAll.addEventListener('click', () => {
-                const wrap = byId('kpExtraWrap');
-                if (!wrap) return;
+        // ---------- View All / Show Less ----------
+        if (viewAll) {
+        viewAll.addEventListener('click', () => {
+            const wrap = byId('kpExtraWrap');
+            const scheduleEl = byId('kpSchedule');
+            if (!wrap || !scheduleEl) return;
 
-                const open = wrap.classList.toggle('open');
-                viewAll.textContent = open ? 'Show Less': 'View All';
-                viewAll.setAttribute('aria-expanded', String(open));
-            });
-        }
+            const open = wrap.classList.toggle('open');
+            viewAll.textContent = open ? 'Show Less' : 'View All';
+            viewAll.setAttribute('aria-expanded', String(open));
+
+            // Find the real scroll container (.kp-main, .kp-app, or documentElement)
+            const scroller = [document.querySelector('.kp-main'), document.querySelector('.kp-app'), document.scrollingElement]
+                .find(el => el && el.scrollHeight > el.clientHeight) || window;
+
+            const headerOffset = 72; // Height of top blue bar + gap
+
+            setTimeout(() => {
+                if (open) {
+                    const topPos = scheduleEl.offsetTop - headerOffset;
+                    scroller.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+                } else {
+                    scroller.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, 180); // Wait for .kp-extra-wrap expand animation so scroll room exists
+        });
+    }
 
         // Build Full HTML
         const firstHtml = items.slice(0, visible).map(rowHtml).join('');
@@ -199,5 +213,4 @@
         });
     }
     loadSchedule();
-
 })();

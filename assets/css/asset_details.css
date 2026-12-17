@@ -159,6 +159,21 @@
     transform: scale(0.99);
 }
 
+.kp-action-item.is-disabled {
+    background-color: #f1f3f5 !important;
+    border-color: #dee2e6 !important;
+    color: #9aa4b2 !important;
+    opacity: 0.65;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.kp-action-item.is-disabled .kp-action-icon,
+.kp-action-item.is-disabled .kp-action-arrow,
+.kp-action-item.is-disabled span {
+    color: #9aa4b2 !important;
+}
+
 .kp-action-left {
     display: flex;
     align-items: center;

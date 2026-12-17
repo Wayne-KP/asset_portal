@@ -5,7 +5,7 @@
     </button>
     <h1 class="kp-title"><?php echo htmlspecialchars($pageTitle ?? 'Asset Maintenance', ENT_QUOTES); ?></h1>
     <button type="button" class="kp-icon-btn" id="kpMenuBtn" aria-label="Menu" area-expanded="false">
-        <ion-icon name="ellipsis-vertical-sharp"></ion-icon>
+        <ion-icon name="person-circle"></ion-icon>
     </button>
 </header>
 

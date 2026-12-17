@@ -1,4 +1,4 @@
-$(document).ready(function () {
+(function () {
     function esc(s) {
         return String(s ?? '').replace(/[&<>"']/g, c =>
             ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -72,7 +72,7 @@ $(document).ready(function () {
 
                 return `
                     <li class="kp-ms-item">
-                        <div class="kp-ms-link">
+                        <a href="view_schedule.php?sch_id=${encodeURIComponent(item.sch_id)}&asset_id=${encodeURIComponent(assetId)}" class="kp-ms-link">
                             <!-- Left Icon, Upcoming Date (Primary) & Subcon (Secondary) -->
                             <div class="kp-ms-left">
                                 <div class="kp-ms-type-icon">
@@ -91,7 +91,7 @@ $(document).ready(function () {
                                     ${esc(period)}
                                 </span>
                             </div>
-                        </div>
+                        </a>
                     </li>
                 `;
             }).join('')}
@@ -133,4 +133,4 @@ $(document).ready(function () {
     });
 
     loadSchedules();
-});
+})();

@@ -15,7 +15,7 @@
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
         <link rel="stylesheet" href="<?php echo asset('assets/css/asset_list.css'); ?>">
-        <link rel="manifest" href="__manifest.json">
+        <link rel="manifest" href="manifest.json">
     </head>
 
     <body class="kp-body">
@@ -40,6 +40,9 @@
                  
                 <!-- Asset List container -->
                 <div id="assetList" class="mt-3"></div>
+
+                <!-- Pagination -->
+                <div id="assetPagination"></div>
 
                 <!-- Slide-Up Filter Modal / Bottom Sheet -->
                 <div id="assetFilterOverlay" class="kp-filter-overlay" style="display: none;">

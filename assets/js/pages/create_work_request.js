@@ -186,6 +186,7 @@
             .data('default-id', subconId);
 
         // Update and close dropdown
+        $('#wrSelectTrigger').removeClass('is-error');
         $('#wrSelectOptions .kp-select-option').removeClass('is-selected');
         $(this).addClass('is-selected');
         $('#wrSelectDropdown').slideUp(150);
@@ -200,6 +201,7 @@
                 const defaultId = $input.data('default-id');
                 if (defaultId) {
                     $('#wrAssignedTo').val(defaultId);
+                    $('#wrSelectTrigger').removeClass('is-error');
                 }
             }
         }, 200);
@@ -220,6 +222,9 @@
     if (titleField && titleCounter) {
         titleField.addEventListener('input', function () {
             titleCounter.textContent = `${this.value.length}/250`;
+            if (this.value.trim()) {
+                this.classList.remove('is-error');
+            }
         });
     }
 
@@ -322,9 +327,9 @@
             const f = files[i];
 
             // Validation for single file size (5MB)
-            if (f.size > 5 * 1024 * 1024) {
-                const msg = `"${f.name}" exceeds the 5MB per-photo limit.`;
-                alert(msg);
+            if (f.size > 10 * 1024 * 1024) {
+                const msg = `"${f.name}" exceeds the 10MB per-photo limit.`;
+                showErrorNotification(msg);
                 return;
             }
             
@@ -407,16 +412,19 @@
 
         // Validation
         if (!title) {
-            alert('Please enter a title or issue description.');
-            if (titleField) titleField.focus();
+            $('#wrTitle').addClass('is-error').focus();
+            showErrorNotification('Please enter a title or issue description.');
             return;
         }
+        $('#wrTitle').removeClass('is-error');
 
         if (!assignedTo) {
-            alert('Please select an assignee from the dropdown.');
+            $('#wrSelectTrigger').addClass('is-error');
+            showErrorNotification('Please select an assignee from the dropdown.');
             $('#wrSelectTrigger').focus();
             return;
         }
+        $('#wrSelectTrigger').removeClass('is-error');
 
         // Validate total size of photo array does not exceed 200MB
         const MAX_TOTAL_SIZE = 200 * 1024 * 1024; // 200MB in bytes
@@ -430,7 +438,7 @@
         if (totalSize > MAX_TOTAL_SIZE) {
             const sizeInMB = (totalSize / (1024 * 1024)).toFixed(2);
             const errorMsg = `Total photo size (${sizeInMB} MB) exceeds the 200MB limit. Please remove some photos.`;
-            alert(errorMsg);
+            showErrorNotification(errorMsg);
             return;
         }
 
@@ -466,7 +474,7 @@
                 success: function (res) {
                     const parsed = typeof res === 'string' ? JSON.parse(res) : res;
                     if (parsed?.error) {
-                        alert(parsed.error.text || 'Failed to create work request.');
+                        showErrorNotification(parsed.error.text || 'Failed to create work request.');
                         resetButtons();
                         return;
                     }
@@ -501,7 +509,7 @@
                             success: function (raw) {
                                 const statusRes = typeof raw === 'string' ? JSON.parse(raw) : raw;
                                 if (statusRes?.error) {
-                                    alert(statusRes.error.text || 'Work request created, but failed to complete work order.');
+                                    showErrorNotification(statusRes.error.text || 'Work request created, but failed to complete work order.');
                                     resetButtons();
                                     return;
                                 }
@@ -509,7 +517,7 @@
                                 window.location.replace('my_work_request.php');
                             },
                             error: function () {
-                                alert('An error occurred while updating work order status.');
+                                showErrorNotification('An error occurred while updating work order status.');
                                 resetButtons();
                             }
                         });
@@ -588,12 +596,12 @@
                                             index++;
                                             uploadNextFile(); // Proceed to next file in queue
                                         } else {
-                                            alert(parsedfRes?.error?.text || ('Server rejected file #' + (index + 1) + '.'));
+                                            showErrorNotification(parsedfRes?.error?.text || ('Server rejected file #' + (index + 1) + '.'));
                                             resetButtons();
                                         }
                                     },
                                     error: function(xhr, status, err) {
-                                        alert('Network error uploading file #' + (index + 1) + '.');
+                                        showErrorNotification('Network error uploading file #' + (index + 1) + '.');
                                         resetButtons();
                                     }
                                 });
@@ -606,7 +614,7 @@
                 },
                 error: function (xhr, status, error) {
                     console.warn('Could not create work request:', status, error);
-                    alert('An error occurred while submitting work request.');
+                    showErrorNotification('An error occurred while submitting work request.');
                     resetButtons();
                 }
             });

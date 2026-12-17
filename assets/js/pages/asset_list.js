@@ -8,6 +8,8 @@
 
     let allAssets = [];
     let searchQuery = '';
+    let currentPage = 1;
+    const perPage = 4;
 
     // Active applied filters
     let selectedStatus = 'all';
@@ -101,11 +103,18 @@
                     <div class="kp-asset-empty-text">No assets found.</div>
                 </div>
             `);
+            $('#assetPagination').html('');
             return;
         }
 
+        const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * perPage;
+        const pageItems = filtered.slice(startIdx, startIdx + perPage);
+
         let html = '';
-        filtered.forEach(asset => {
+        pageItems.forEach(asset => {
             const id = asset.id || 'N/A';
             const name = asset.asset_name || 'Unnamed Asset';
             const category = asset.category || 'N/A';
@@ -138,7 +147,33 @@
         });
 
         $container.html(html);
+        $('#assetPagination').html(renderPagination(totalPages));
     }
+
+    function renderPagination(totalPages) {
+        if (totalPages <= 1) return '';
+
+        return `
+            <nav class="kp-pagination" aria-label="Asset List Pagination">
+                <button type="button" class="kp-page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''} aria-label="Previous Page">
+                    &lsaquo;
+                </button>
+                <span class="kp-page-indicator">${currentPage} / ${totalPages}</span>
+                <button type="button" class="kp-page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''} aria-label="Next Page">
+                    &rsaquo;
+                </button>
+            </nav>
+        `;
+    }
+
+    $(document).on('click', '#assetPagination .kp-page-btn', function () {
+        if (this.disabled) return;
+        const page = parseInt($(this).data('page'), 10);
+        if (!isNaN(page) && page >= 1) {
+            currentPage = page;
+            renderAssetList();
+        }
+    });
 
     // ---------- Filter Overlay Sheet (Slide-up) ----------
     function openFilterModal() {

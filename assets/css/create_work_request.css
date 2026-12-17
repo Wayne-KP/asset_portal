@@ -103,9 +103,15 @@
 }
 
 .kp-textarea:focus {
-    outline: none;
-    border-color: var(--kp-primary, #1f5fd6);
-    box-shadow: 0 0 0 3px rgba(31, 95, 214, 0.12);
+    outline:none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.kp-textarea.is-error,
+#wrSelectTrigger.is-error {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.2) !important;
 }
 
 .kp-counter-wrap {

@@ -1,4 +1,4 @@
-$(document).ready(function () {
+(function () {
     // ----- Extract Asset ID from URL -----
     const urlParams = new URLSearchParams(window.location.search);
     const assetId =  urlParams.get('asset_id') || 0;
@@ -282,4 +282,4 @@ $(document).ready(function () {
     }
 
     loadServiceHistory();
-});
+})();

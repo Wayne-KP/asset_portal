@@ -15,7 +15,7 @@
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
         <link rel="stylesheet" href="<?php echo asset('assets/css/my_work_request.css'); ?>">
-        <link rel="manifest" href="__manifest.json">
+        <link rel="manifest" href="manifest.json">
     </head>
 
     <body class="kp-body">
@@ -34,6 +34,9 @@
 
                 <!-- Work request list container -->
                 <div id="workRequestList" class="mt-3"></div>
+
+                <!-- Pagination -->
+                <div id="workRequestPagination"></div>
             </main>
 
             <!-- Bottom Nav Bar -->

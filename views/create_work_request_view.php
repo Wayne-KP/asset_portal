@@ -14,7 +14,8 @@
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
         <link rel="stylesheet" href="<?php echo asset('assets/css/create_work_request.css'); ?>">
-        <link rel="manifest" href="__manifest.json">
+        <link rel="stylesheet" href="<?php echo asset('assets/css/error_notification.css'); ?>">
+        <link rel="manifest" href="manifest.json">
     </head>
 
     <body class="kp-body">
@@ -160,6 +161,7 @@
         <script>const API_Asset = <?php echo json_encode(API_ASSET ?? ''); ?>;</script>
         <script src="assets/js/lib/jquery-3.4.1.min.js"></script>
         <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script src="<?php echo asset('assets/js/error_notification.js'); ?>"></script>
         <?php if (!empty($_GET['id'])): ?>
             <script src="<?php echo asset('assets/js/pages/create_work_request.js'); ?>?v=<?php echo time(); ?>"></script>
         <?php else: ?>

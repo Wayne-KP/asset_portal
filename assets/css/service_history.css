@@ -3,7 +3,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 8px;
+    padding-bottom: 5px;
 }
 
 .kp-toolbar-count {
@@ -75,7 +75,7 @@
     background: #ffffff !important;
     border-radius: 14px;
     padding: 14px 16px 14px 20px;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -371,7 +371,7 @@
     position: fixed;
     left: 50%;
     transform: translateX(-50%);
-    bottom: calc(75px + env(safe-area-inset-bottom));
+    bottom: calc(85px + env(safe-area-inset-bottom));
     z-index: 990;
     display: inline-flex;
     align-items: center;
@@ -415,8 +415,8 @@
 
 .kp-page-indicator {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     color: #1e293b;
-    min-width: 36px;
+    min-width: 38px;
     text-align: center;
 }

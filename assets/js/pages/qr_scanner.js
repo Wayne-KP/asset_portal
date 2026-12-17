@@ -27,6 +27,10 @@
     var running = false, lastScan = 0, rafId = 0, redirectTimer = 0, foundEl;
 
     function toast(msg) {
+        if (typeof showErrorNotification === 'function') {
+            showErrorNotification(msg);
+            return;
+        }
         var el = document.getElementById('kpToast');
         if (!el) { alert(msg); return; }
         el.textContent = msg;

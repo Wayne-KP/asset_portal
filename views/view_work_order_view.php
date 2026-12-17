@@ -15,7 +15,8 @@
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
         <link rel="stylesheet" href="<?php echo asset('assets/css/view_work_order.css'); ?>">
-        <link rel="manifest" href="__manifest.json">
+        <link rel="stylesheet" href="<?php echo asset('assets/css/error_notification.css'); ?>">
+        <link rel="manifest" href="manifest.json">
     </head>
 
    <body class="kp-body">
@@ -58,7 +59,7 @@
                         <!-- Remarks Section -->
                         <section class="kp-remarks-section">
                             <div class="kp-section-head">
-                                <h2>Remarks</h2>
+                                <h2>Remarks <span class="kp-required">*</span> </h2>
                             </div>
                             <div class="kp-remarks-box">
                                 <textarea id="maintenanceRemarks" class="kp-textarea" maxlength="250" placeholder="Enter any remarks here..."></textarea>
@@ -125,6 +126,7 @@
         <script>const API_Asset = <?php echo json_encode(API_ASSET ?? ''); ?>;</script>
         <script src="assets/js/lib/jquery-3.4.1.min.js"></script>
         <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script src="<?php echo asset('assets/js/error_notification.js'); ?>"></script>
         <script src="<?php echo asset('assets/js/pages/view_work_order.js'); ?>?v=<?php echo time(); ?>"></script>
     </body>
 </html>
