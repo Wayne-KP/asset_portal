@@ -15,13 +15,13 @@
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
         <link rel="stylesheet" href="<?php echo asset('assets/css/service_history.css'); ?>">
-        <link rel="manifest" href="manifest.json">
+        <link rel="manifest" href="/asset_portal/manifest.json">
     </head>
 
     <body class="kp-body">
         <div class="kp-app" 
-             data-user-id="<?php echo htmlspecialchars($user['ID'] ?? '', ENT_QUOTES); ?>"
-             data-asset-id="<?php echo htmlspecialchars($asset_id ?? ($_GET['asset_id'] ?? ''), ENT_QUOTES); ?>">
+             data-user-id="<?php echo htmlspecialchars((isset($user['ID']) ? $user['ID'] : ''), ENT_QUOTES); ?>"
+             data-asset-id="<?php echo htmlspecialchars((isset($_GET['asset_id']) ? $_GET['asset_id'] : ''), ENT_QUOTES); ?>">
             
             <!-- Header -->
             <?php require __DIR__ . '/header_view.php'; ?>

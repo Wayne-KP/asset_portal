@@ -3,10 +3,10 @@
     const userId = document.querySelector('.kp-app')?.dataset.userId || '';
 
     function esc(s) {
-        return String(s ?? '').replace(/[&<>"']/g, c =>
-            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        return String(s === null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
     }
-
     // ----- Extract Work Order ID from URL -----
     const urlParams = new URLSearchParams (window.location.search);
     const woNo = urlParams.get('id') || '';
@@ -41,7 +41,7 @@
                         }
                     }
                     
-                    const statusStr = String(item.status ?? '').trim().toLowerCase();
+                    const statusStr = String(item.status === null ? '' : item.status).trim().toLowerCase();
                     isComplete = statusStr.includes('complete');
 
                     const dateLabel = isComplete ? 'Completion Date: ' : 'Scheduled Date: ';
@@ -60,11 +60,11 @@
                     loadWorkOrderChecklistDetail();
 
                 } catch (err) {
-                    console.error('JSON Parse error:', err, raw);
+                    showErrorNotification('Something went wrong. Please try again.');
                 }
             },
             error: function (xhr, status, error) {
-                console.error('AJAX failed:', status, error);
+                showErrorNotification('Something went wrong. Please try again.');
             }
         });
     }
@@ -83,7 +83,7 @@
                     renderCheckList(checklists);
 
                 } catch (err) {
-                    console.error('JSON Parse error:', err, raw);
+                    showErrorNotification('Something went wrong. Please try again.');
                     container.innerHTML = `
                         <li class="kp-check-row">
                             <div class="kp-checkbox-label kp-loading-row">Failed to load...</div>
@@ -92,7 +92,7 @@
                 }
             },
             error: function (xhr, status, error) {
-                console.error('AJAX failed:', status, error);
+                showErrorNotification('Something went wrong. Please try again.');
                 container.innerHTML = `
                     <li class="kp-check-row">
                         <div class="kp-checkbox-label kp-loading-row">Failed to load...</div>
@@ -169,7 +169,7 @@
         }
 
         container.innerHTML = checklists.map((item, index) => {
-            const isCompleted = String(item.status ?? '').trim().toLowerCase() === 'complete';
+            const isCompleted = String(item.status === null ? '' : item.status).trim().toLowerCase() === 'complete';
             const disabledAttr = isComplete ? 'disabled' : '';
 
             return `
@@ -678,7 +678,7 @@
 
                     if (res.success || res.updated > 0) {
                         if (currentItem) currentItem.remark = remarkText;
-                        alert('Remarks saved successfully!');
+                        showSuccessNotification('Remarks saved successfully!');
                     } else {
                         showErrorNotification('Error saving remarks: ' + (res.error ? res.error.text : 'Unknown error'));
                     }
@@ -811,7 +811,11 @@
     // Replace base.js goback function 
     $('#wobackBtn').off('click').on('click', function(e) {
         e.preventDefault();
-        window.location.href = 'my_work_order.php';
+        if (window.history.length > 1 && document.referrer) {
+            window.history.back();
+        } else {
+            window.location.href = 'my_work_order.php';
+        }
     });
     loadWorkOrderDetail();
 })()

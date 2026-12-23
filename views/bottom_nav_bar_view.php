@@ -1,11 +1,11 @@
 <?php
-    $currentActive = $activeTab ?? '';
+    $currentActive = isset($activeTab) ? $activeTab : '';
 ?>
 
 <!-- Bottom Navigation Bar -->
 <nav class="kp-nav" aria-label="Main">
     <?php foreach ($navItems as $n): ?>
-        <?php $isScan = ($n['action'] ?? '') === 'scan-qr'; ?>
+        <?php $isScan = (isset($n['action']) ? $n['action'] : '') === 'scan-qr'; ?>
         <a href="<?php echo htmlspecialchars($n['href'], ENT_QUOTES); ?>"
             class="kp-nav-item<?php echo $n['key'] === $currentActive ? ' is-active' : ''; ?>"
             <?php echo $isScan ? 'data-action="scan-qr"' : ''; ?>
@@ -28,6 +28,6 @@
     <link rel="stylesheet" href="<?php echo asset('assets/css/error_notification.css'); ?>">
     <link rel="stylesheet" href="<?php echo asset('assets/css/qr_scanner.css'); ?>">
     <script src="assets/js/lib/jsQR.js"></script>
-    <script src="<?php echo asset('assets/js/error_notification.js'); ?>"></script>
+    <script src="<?php echo asset('assets/js/notification.js'); ?>"></script>
     <script src="<?php echo asset('assets/js/pages/qr_scanner.js'); ?>"></script>
 <?php endif; ?>

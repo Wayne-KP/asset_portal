@@ -2,12 +2,12 @@
 // Login logic only. The HTML lives in login_view.php.
 require __DIR__ . '/includes/bootstrap.php';
 
-$action = $_GET['action'] ?? "";
+$action = isset($_GET['action']) ? $_GET['action'] : "";
 
 if ($action === "current_user") {
     jsonResponse([
         "success"   => isLoggedIn(),
-        "userData"  => $_SESSION['user'] ?? null,
+        "userData"  => isset($_SESSION['user']) ? $_SESSION['user'] : null,
         "message"   => isLoggedIn() ? "" : "Not logged in",
         "PHPSESSID" => session_id()
     ]);
@@ -19,7 +19,7 @@ if ($action === "logout") {
     if (ini_get("session.use_cookies")) {
         $params = session_get_cookie_params();
         setcookie(session_name(), "", time() - 42000,
-            $params["path"], $params["domain"] ?? "",
+            $params["path"], isset($params["domain"]) ? $params["domain"] : "",
             $params["secure"], $params["httponly"]);
     }
     session_destroy();
@@ -30,8 +30,8 @@ $errorMessage = "";
 $emailValue   = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email    = $_POST['email'] ?? "";
-    $password = $_POST['password'] ?? "";
+    $email      = isset($_POST['email']) ? $_POST['email'] : "";
+    $password   = isset($_POST['password']) ? $_POST['password'] : "";
     $emailValue = $email;
 
     if (!$email || !$password) {
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             session_write_close();
             goToPage("dashboard.php");
         } else {
-            $errorMessage = $result['error']['text'] ?? "Invalid login.";
+            $errorMessage = isset($result['error']['text']) ? $result['error']['text'] : "Invalid login.";
         }
     }
 }

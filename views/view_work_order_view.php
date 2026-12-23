@@ -16,11 +16,11 @@
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
         <link rel="stylesheet" href="<?php echo asset('assets/css/view_work_order.css'); ?>">
         <link rel="stylesheet" href="<?php echo asset('assets/css/error_notification.css'); ?>">
-        <link rel="manifest" href="manifest.json">
+        <link rel="manifest" href="/asset_portal/manifest.json">
     </head>
 
    <body class="kp-body">
-        <div class="kp-app" data-user-id="<?php echo htmlspecialchars($user['ID'] ?? '', ENT_QUOTES); ?>">
+        <div class="kp-app" data-user-id="<?php echo htmlspecialchars((isset($user['ID']) ? $user['ID'] : ''), ENT_QUOTES); ?>">
             
             <!-- Header -->
             <?php require __DIR__ . '/header_view.php'; ?>
@@ -123,10 +123,10 @@
             <?php require dirname(__DIR__) . '/bottom_nav_bar.php'; ?>
         </div>
         
-        <script>const API_Asset = <?php echo json_encode(API_ASSET ?? ''); ?>;</script>
+        <script>const API_Asset = <?php echo json_encode(API_ASSET ? API_ASSET : ''); ?>;</script>
         <script src="assets/js/lib/jquery-3.4.1.min.js"></script>
         <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-        <script src="<?php echo asset('assets/js/error_notification.js'); ?>"></script>
+        <script src="<?php echo asset('assets/js/notification.js'); ?>"></script>
         <script src="<?php echo asset('assets/js/pages/view_work_order.js'); ?>?v=<?php echo time(); ?>"></script>
     </body>
 </html>

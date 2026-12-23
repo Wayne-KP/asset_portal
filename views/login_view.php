@@ -16,7 +16,7 @@
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="assets/css/style.css?v=<?php echo time(); ?>">
         <link rel="stylesheet" href="assets/css/error_notification.css?v=<?php echo time(); ?>">
-        <link rel="manifest" href="manifest.json">
+        <link rel="manifest" href="/asset_portal/manifest.json">
     </head>
 
     <body style="height: 100%; margin: 0;">
@@ -65,7 +65,7 @@
         <script src="assets/js/base.js"></script>
         <script src="assets/js/common.js?v=<?php echo time(); ?>"></script>
         <script src="assets/js/pwa.js"></script>
-        <script src="assets/js/error_notification.js?v=<?php echo time(); ?>"></script>
+        <script src="assets/js/notification.js?v=<?php echo time(); ?>"></script>
         <?php if (!empty($errorMessage)): ?>
         <script>
             document.addEventListener('DOMContentLoaded', function () {

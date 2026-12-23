@@ -1,7 +1,8 @@
 (function () {
     function esc(s) {
-        return String(s ?? '').replace(/[&<>"']/g, c =>
-            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
     }
 
     // ----- Extract Asset ID from URL -----
@@ -66,9 +67,11 @@
                 const upcomingDate = item.upcoming_schedule_date || '-';
 
                 // To seperate the number and word from the period
-                const period = String(item.maintenance_period ?? '')
+                const period = String(item.maintenance_period === null ? '' : item.maintenance_period)
                     .trim()
-                    .replace(/^(\d+)\s*([a-zA-Z]).*$/, (_, n, u) => `${n} ${u.toUpperCase()}`) || '-';
+                    .replace(/^(\d+)\s*([a-zA-Z]).*$/, function (_, n, u) {
+                        return n + ' ' + u.toUpperCase();
+                    }) || '-';
 
                 return `
                     <li class="kp-ms-item">

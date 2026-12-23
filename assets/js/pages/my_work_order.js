@@ -4,9 +4,10 @@
     const container = byId('workOrderList');
 
     function esc(s) {
-        return String(s ?? '').replace(/[&<>"']/g, c =>
-            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    };
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
 
     let allOrders = [];
     let currentFilter = "all";
@@ -33,14 +34,12 @@
                     allOrders = items.filter(i => i.maintenance_type === 'WO');
                     renderWOList();
                 }catch(err){
-                    console.error('Failed to parse response', err);
                     if (container) {
                         container.innerHTML = '<div class="text-center text-danger py-4">Failed to load data.</div>';
                     }
                 }
             },
             error: function(error){
-                console.error('API error: ', error);
                 if(container){
                     container.innerHTML = '<div class="text-center text-danger py-4">Error connecting to server.</div>';
                 }
@@ -58,7 +57,7 @@
         const filtered = allOrders.filter(item => {
             if(currentFilter === 'all') return true;
 
-            const itemStatus = String(item.status ?? '').trim().toLowerCase();
+            const itemStatus = String(item.status === null ? '' : item.status).trim().toLowerCase();
 
             if(currentFilter === 'open') return itemStatus === 'open';
 
@@ -84,8 +83,7 @@
         container.innerHTML = `
             <ul class="kp-list" style="list-style: none; padding: 0; margin: 0; background: transparent; box-shadow: none; border:none;">
             ${pageItems.map(item => {
-                const isComplete = String(item.status ?? '').toLowerCase().includes('complete');
-                const displayDate = isComplete 
+                const isComplete = String(item.status == null ? '' : item.status).toLowerCase().includes('complete');                const displayDate = isComplete 
                     ? (item.completion_date || item.schedule_date || '') 
                     : (item.schedule_date || '');
                 return `
@@ -144,11 +142,11 @@
     }
 
     function statusBadgeClass(status) {
-        const slug = String(status ?? '')
+        const slug = String(status === null ? '' : status)
             .trim()
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-');
-            
+
         if (slug.includes('complete')) return 'badge-complete';
         if (slug.includes('open')) return 'badge-open';
         return slug ? 'badge-' + slug : '';

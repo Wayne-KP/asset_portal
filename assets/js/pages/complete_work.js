@@ -35,11 +35,11 @@
                     $('.kp-title').text('Work Order');
                 }
             } catch (err) {
-                console.error('JSON Parse error:', err, raw);
+                showErrorNotification('Unable to connect to the server. Please try again.');
             }
         },
         error: function (xhr, status, error) {
-            console.error('AJAX failed:', status, error);
+            showErrorNotification('Unable to connect to the server. Please try again.');
         }
     });
 })();

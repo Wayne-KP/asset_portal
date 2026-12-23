@@ -3,8 +3,9 @@
     const userId = document.querySelector('.kp-app')?.dataset.userId || '';
 
     function esc(s) {
-        return String(s ?? '').replace(/[&<>"']/g, c =>
-            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
     }
 
     // ----- Extract Source Work Order / Asset Maintenance ID from URL -----
@@ -38,14 +39,16 @@
                         $('#wrSelectInput')
                             .val('')
                             .attr('placeholder', defaultSubconName)
+                            .removeClass('has-selected-assignee')
                             .data('default-name', defaultSubconName)
-                            .data('default-id', defaultSubconId);
+                            .data('default-id', defaultSubconId)
+                            .data('is-chosen', false);
                     }
                 }
                 loadSubconList();
             },
             error: function (xhr, status, error) {
-                console.warn('Could not load linked asset info:', status, error);
+                showErrorNotification('Something went wrong. Please try again.');
                 loadSubconList();
             }
         });
@@ -78,13 +81,11 @@
                     $input.attr('placeholder', defaultPlaceholder).prop('disabled', false);
                     renderSubconOptions();
                 } catch (err) {
-                    console.error('Failed to parse subcon list:', err, raw);
                     $input.attr('placeholder', 'Failed to load assignees');
                     $optionsList.html('<li class="kp-select-option is-empty">Failed to load assignees</li>');
                 }
             },
             error: function (xhr, status, error) {
-                console.error('Failed to load subcon list:', status, error);
                 $input.attr('placeholder', 'Failed to load assignees');
                 $optionsList.html('<li class="kp-select-option is-empty">Failed to load assignees</li>');
             }
@@ -115,8 +116,8 @@
 
         let html = '';
         filtered.forEach(item => {
-            const subconId = item.id ?? '';
-            const subconName = item.name ?? '';
+            const subconId = item.id != null ? item.id : '';
+            const subconName = item.name != null ? item.name : '';
             const isSelected = String(subconId) === String(currentSelectedId) && subconId !== '';
 
             html += `
@@ -142,34 +143,37 @@
             $dropdown.slideUp(150);
             $trigger.removeClass('is-active');
         } else {
-            $dropdown.slideDown(150);
-            $trigger.addClass('is-active');
-            $('#wrSelectInput').focus();
-            renderSubconOptions();
+            $('#wrSelectInput').trigger('click');
         }
     });
 
-    // Clicking the input box opens the dropdown
+    // Clicking the input box clears placeholder so user can type immediately and opens dropdown
     $(document).on('click', '#wrSelectInput', function (e) {
         e.stopImmediatePropagation();
+
+        const $input = $(this);
+        $input
+            .removeClass('has-selected-assignee')
+            .attr('placeholder', 'Select Assignee...');
 
         if (!$('#wrSelectDropdown').is(':visible')) {
             $('#wrSelectDropdown').slideDown(150);
             $('#wrSelectTrigger').addClass('is-active');
-            renderSubconOptions();
+            renderSubconOptions($input.val());
         }
     });
 
     // Filter options when typing in #wrSelectInput
     $(document).on('input', '#wrSelectInput', function () {
+        $(this).removeClass('has-selected-assignee');
         $('#wrAssignedTo').val('');
         $('#wrSelectDropdown').slideDown(150);
         $('#wrSelectTrigger').addClass('is-active');
         renderSubconOptions(this.value);
     });
 
-    // Select a subcon item
-    $(document).on('click', '#wrSelectOptions .kp-select-option', function (e) {
+    // Select a subcon item (mousedown fires before input blur)
+    $(document).on('mousedown', '#wrSelectOptions .kp-select-option', function (e) {
         e.preventDefault();
         e.stopImmediatePropagation();
 
@@ -178,12 +182,15 @@
         var subconId = $(this).data('id');
         var subconName = $(this).data('name');
 
-        // Pass value to hidden input & text to the box input
+        // Pass value to hidden input & placeholder to the box input
         $('#wrAssignedTo').val(subconId);
         $('#wrSelectInput')
-            .val(subconName)
+            .val('')
+            .attr('placeholder', subconName)
+            .addClass('has-selected-assignee')
             .data('default-name', subconName)
-            .data('default-id', subconId);
+            .data('default-id', subconId)
+            .data('is-chosen', true);
 
         // Update and close dropdown
         $('#wrSelectTrigger').removeClass('is-error');
@@ -193,18 +200,27 @@
         $('#wrSelectTrigger').removeClass('is-active');
     });
 
-    // Restore default ID if user clears the search and taps away
+    // Restore selected/default assignee placeholder if user clears the search and taps away
     $(document).on('blur', '#wrSelectInput', function () {
         const $input = $(this);
-        setTimeout(function () {
-            if (!$input.val().trim() && !$('#wrAssignedTo').val()) {
-                const defaultId = $input.data('default-id');
-                if (defaultId) {
-                    $('#wrAssignedTo').val(defaultId);
-                    $('#wrSelectTrigger').removeClass('is-error');
-                }
+        if (!$input.val().trim()) {
+            const defaultName = $input.data('default-name') || '';
+            const defaultId = $input.data('default-id') || '';
+            const isChosen = !!$input.data('is-chosen');
+
+            if (defaultName) {
+                $input
+                    .attr('placeholder', defaultName)
+                    .toggleClass('has-selected-assignee', isChosen);
+                $('#wrAssignedTo').val(defaultId);
+                $('#wrSelectTrigger').removeClass('is-error');
+            } else {
+                $input
+                    .attr('placeholder', 'Select Assignee...')
+                    .removeClass('has-selected-assignee');
+                $('#wrAssignedTo').val('');
             }
-        }, 200);
+        }
     });
 
     // Close dropdown when clicking outside
@@ -483,8 +499,10 @@
 
                     function completeWorkOrder() {
                         if (!Number(refAmId)) {
-                            alert('Work request created successfully!');
-                            window.location.replace('my_work_request.php');
+                            showSuccessNotification('Work request created successfully!');
+                            setTimeout(function () {
+                                window.location.replace('my_work_request.php');
+                            }, 1500);
                             return;
                         }
 
@@ -513,8 +531,10 @@
                                     resetButtons();
                                     return;
                                 }
-                                alert('Work request created successfully!');
-                                window.location.replace('my_work_request.php');
+                                showSuccessNotification('Work request created successfully!');
+                                setTimeout(function () {
+                                    window.location.replace('my_work_request.php');
+                                }, 1500);
                             },
                             error: function () {
                                 showErrorNotification('An error occurred while updating work order status.');
@@ -613,7 +633,6 @@
                     }
                 },
                 error: function (xhr, status, error) {
-                    console.warn('Could not create work request:', status, error);
                     showErrorNotification('An error occurred while submitting work request.');
                     resetButtons();
                 }

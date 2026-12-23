@@ -3,8 +3,9 @@
     const userId = document.querySelector('.kp-app')?.dataset.userId || '';
 
     function esc(s) {
-        return String(s ?? '').replace(/[&<>"']/g, c =>
-            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        return String(s === null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
     }
 
     // ----- Extract Work Reqeust ID from URL -----
@@ -42,11 +43,11 @@
                         showErrorNotification('Work request not found');
                     }
                 } catch (err) {
-                    console.error('JSON Parse error:', err, raw);
+                    showErrorNotification('Something went wrong. Please try again.');
                 }
             },
             error: function (xhr, status, error) {
-                console.error('AJAX failed:', status, error);
+                showErrorNotification('Something went wrong. Please try again.');
             }
         });
     }
@@ -104,11 +105,11 @@
                         `);
                     }
                 } catch (err) {
-                    console.error('JSON Parse error:', err, raw);
+                    showErrorNotification('Something went wrong. Please try again.');
                 }
             },
             error: function (xhr, status, error) {
-                console.error('AJAX failed:', status, error);
+                showErrorNotification('Something went wrong. Please try again.');
             }
         });
     }
@@ -198,7 +199,7 @@
                 }
             },
             error: function(xhr, status, error) {
-                console.error('AJAX failed:', status, error);
+                showErrorNotification('Something went wrong. Please try again.');
             }
         });
     });
@@ -488,11 +489,11 @@
                     `);
                 }
             } catch (err) {
-                console.error('JSON Parse error:', err, raw);
+                showErrorNotification('Something went wrong. Please try again.');
             }
         },
         error: function (xhr, status, error) {
-            console.error('AJAX failed:', status, error);
+            showErrorNotification('Something went wrong. Please try again.');
         }
     });
         
@@ -522,11 +523,19 @@
         `);
 
         $backbtn.html(`
-            <a href="${backUrl}" class="kp-btn kp-btn-primary">
+            <button type="button" class="kp-btn kp-btn-primary kp-back-btn">
                 <ion-icon name="arrow-back-outline"></ion-icon>
                 <span>Back</span>
-            </a>
-        `)
+            </button>
+        `);
+
+        $backbtn.off('click', '.kp-back-btn').on('click', '.kp-back-btn', function () {
+            if (window.history.length > 1 && document.referrer) {
+                window.history.back();
+            } else {
+                window.location.href = backUrl;
+            }
+        });
     }
 
     // Render photo & document
@@ -736,7 +745,7 @@
 
     // ----- Helper Function -----
     function statusSlug(status) {
-        return String(status ?? '')
+        return String(status === null ? '' : status)
             .trim()
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')

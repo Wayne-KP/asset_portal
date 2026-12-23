@@ -4,9 +4,10 @@
     const container = byId('workRequestList');
 
     function esc(s) {
-        return String(s ?? '').replace(/[&<>"']/g, c =>
-            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    };
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
 
     let allRequests = [];
     let currentFilter = "all";
@@ -33,14 +34,12 @@
                     allRequests = items.filter(i => i.maintenance_type === 'WR');
                     renderWRList();
                 }catch(err){
-                    console.error('Failed to parse response', err);
                     if (container) {
                         container.innerHTML = '<div class="text-center text-danger py-4">Failed to load data.</div>';
                     }
                 }
             },
             error: function(error){
-                console.error('API error: ', error);
                 if(container){
                     container.innerHTML = '<div class="text-center text-danger py-4">Error connecting to server.</div>';
                 }
@@ -56,8 +55,8 @@
 
         // Sort Complete Work Request by completion date
         const sortedRequests = [...allRequests].sort((a, b) => {
-            const isAComplete = String(a.status ?? '').toLowerCase().includes('complete');
-            const isBComplete = String(b.status ?? '').toLowerCase().includes('complete');
+            const isAComplete = String(a.status === null ? '' : a.status).toLowerCase().includes('complete');
+            const isBComplete = String(b.status === null ? '' : b.status).toLowerCase().includes('complete');
 
             // If both are complete, sort by completion date descending
             if (isAComplete && isBComplete) {
@@ -73,7 +72,7 @@
         const filtered = sortedRequests.filter(item => {
             if(currentFilter === 'all') return true;
 
-            const itemStatus = String(item.status ?? '').trim().toLowerCase();
+            const itemStatus = String(item.status === null ? '' : item.status).trim().toLowerCase();
 
             if(currentFilter === 'open') return itemStatus === 'open';
 
@@ -103,8 +102,7 @@
             ${pageItems.map(item => {
                 const priority = item.priority || 'High'; // default or item.priority
                 const prioritySlug = String(priority).toLowerCase();
-                const isComplete = String(item.status ?? '').toLowerCase().includes('complete');
-                const displayDate = isComplete 
+                const isComplete = String(item.status === null ? '' : item.status).toLowerCase().includes('complete');                const displayDate = isComplete 
                     ? (item.completion_date || item.schedule_date || '') 
                     : (item.schedule_date || '');
                 return `
@@ -164,11 +162,11 @@
     }
 
     function statusBadgeClass(status) {
-        const slug = String(status ?? '')
+        const slug = String(status === null ? '' : status)
             .trim()
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-');
-            
+
         if (slug.includes('complete')) return 'badge-complete';
         if (slug.includes('progress')) return 'badge-in-progress';
         if (slug.includes('open')) return 'badge-open';

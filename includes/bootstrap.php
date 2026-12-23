@@ -17,13 +17,8 @@ if (!is_dir($sessionPath)) {
 }
 ini_set("session.save_path", $sessionPath);
 
-session_set_cookie_params([
-    'lifetime' => 0,
-    'path'     => '/',
-    'secure'   => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on',
-    'httponly' => true,
-    'samesite' => 'Lax'
-]);
+$secure = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on';
+session_set_cookie_params(0, '/; samesite=Lax', '', $secure, true);
 session_start();
 
 function jsonResponse($data) {
@@ -35,7 +30,7 @@ function jsonResponse($data) {
 function onlyPick($src, $map) {
     $out = [];
     foreach ($map as $newKey => $oldKey) {
-        $out[$newKey] = $src[$oldKey] ?? "";
+        $out[$newKey] = isset($src[$oldKey]) ? $src[$oldKey] : "";
     }
     return $out;
 }
@@ -62,4 +57,10 @@ function asset($path) {
     return $path . (file_exists($file) ? '?v=' . filemtime($file) : '');
 }
 
-
+$currentPage = basename(isset($_SERVER['PHP_SELF']) ? $_SERVER['PHP_SELF'] : '');
+if (!in_array($currentPage, ['login.php', 'index.php'], true)) {
+    requireLogin();
+    if (!isset($_SESSION['user']) || empty($_SESSION['user'])) {
+        goToPage('login.php');
+    }
+}

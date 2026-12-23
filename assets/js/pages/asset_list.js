@@ -2,8 +2,9 @@
     const userId = $('.kp-app').data('userId') || '';
 
     function esc(s) {
-        return String(s ?? '').replace(/[&<>"']/g, c =>
-            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
     }
 
     let allAssets = [];
@@ -38,12 +39,11 @@
                     allAssets = Array.isArray(parsed.feedData) ? parsed.feedData : [];
                     renderAssetList();
                 } catch (err) {
-                    console.error('Failed to parse asset data', err, raw);
                     $('#assetList').html('<div class="text-center text-danger py-4">Failed to load asset list.</div>');
                 }
             },
             error: function (xhr, status, error) {
-                console.error('API error fetching assets:', status, error);
+                showErrorNotification('Something went wrong. Please try again.');
                 $('#assetList').html('<div class="text-center text-danger py-4">Error connecting to server.</div>');
             }
         });

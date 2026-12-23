@@ -3,7 +3,7 @@
     <button type="button" class="kp-icon-btn goBack" aria-label="Back">
         <ion-icon name="chevron-back-outline"></ion-icon>
     </button>
-    <h1 class="kp-title"><?php echo htmlspecialchars($pageTitle ?? 'Asset Maintenance', ENT_QUOTES); ?></h1>
+    <h1 class="kp-title"><?php echo htmlspecialchars(isset($pageTitle) ? $pageTitle : 'Asset Maintenance', ENT_QUOTES); ?></h1>
     <button type="button" class="kp-icon-btn" id="kpMenuBtn" aria-label="Menu" area-expanded="false">
         <ion-icon name="person-circle"></ion-icon>
     </button>

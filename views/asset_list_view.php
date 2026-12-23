@@ -14,12 +14,13 @@
         <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2" sizes="32x32">
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
+        <link rel="stylesheet" href="<?php echo asset('assets/css/error_notification.css'); ?>">
         <link rel="stylesheet" href="<?php echo asset('assets/css/asset_list.css'); ?>">
-        <link rel="manifest" href="manifest.json">
+        <link rel="manifest" href="/asset_portal/manifest.json">
     </head>
 
     <body class="kp-body">
-        <div class="kp-app" data-user-id="<?php echo htmlspecialchars($user['ID'] ?? '', ENT_QUOTES); ?>">
+        <div class="kp-app" data-user-id="<?php echo htmlspecialchars((isset($user['ID']) ? $user['ID'] : ''), ENT_QUOTES); ?>">
             <!-- Header -->
             <?php require __DIR__ . '/header_view.php'; ?>
 
@@ -123,5 +124,6 @@
     <script src="assets/js/lib/jquery-3.4.1.min.js"></script>
     <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script src="<?php echo asset('assets/js/notification.js'); ?>"></script>
     <script src="<?php echo asset('assets/js/pages/asset_list.js'); ?>?v=<?php echo time(); ?>"></script>
 </html>

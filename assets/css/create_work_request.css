@@ -328,6 +328,18 @@
     background: transparent;
 }
 
+/* Default / asset-inherited assignee placeholder stays grey */
+#wrSelectInput::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+}
+
+/* Explicitly chosen assignee turns black */
+#wrSelectInput.has-selected-assignee::placeholder {
+    color: #1b2a41;
+    opacity: 1;
+}
+
 /* Attachments Grid / List */
 .kp-attachments-grid {
     display: grid;

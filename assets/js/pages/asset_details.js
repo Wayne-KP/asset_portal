@@ -2,8 +2,9 @@
     const userId = $('.kp-app').data('userId') || '';
 
     function esc(s) {
-        return String(s ?? '').replace(/[&<>"']/g, c =>
-            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
     }
 
     // ----- Extract Asset ID from URL -----
@@ -20,7 +21,7 @@
             dataType: 'json',
             success: function (res) {
                 if (res.error) {
-                    console.error(res.error.text || 'Failed to load asset');
+                    showErrorNotification(res.error.text || 'Failed to load asset');
                     return;
                 }
 
@@ -29,7 +30,7 @@
                 }
             },
             error: function (xhr, status, err) {
-                console.error('API Error:', err);
+                showErrorNotification('Something went wrong. Please try again.');
             }
         });
     }

@@ -4,9 +4,10 @@
     const assetId =  urlParams.get('asset_id') || 0;
 
     function esc(s) {
-        return String(s ?? '').replace(/[&<>"']/g, c =>
-            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    };
+        return String(s === null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
 
     let serviceRecords = [];
     let sortField = 'default';
@@ -66,8 +67,7 @@
             ${pageItems.map(item => {
                 const priority = item.priority || '';
                 const prioritySlug = String(priority).toLowerCase();
-                const isComplete = String(item.status ?? '').toLowerCase().includes('complete');
-                const badgeClass = statusBadgeClass(item.status);
+                const isComplete = String(item.status === null ? '' : item.status).toLowerCase().includes('complete');                const badgeClass = statusBadgeClass(item.status);
                 const scheduleDate = item.schedule_date || '';
                 const completionDate = isComplete && item.completion_date ? item.completion_date : '';
 
@@ -204,7 +204,7 @@
                 case 'status': {
                     // Open (1) -> In Progress (2) -> Complete (3) so 'asc' puts Open first
                     const rank = s => {
-                        const val = String(s ?? '').toLowerCase();
+                        const val = String(s === null ? '' : s).toLowerCase();
                         if (val.includes('complete')) return 3;
                         if (val.includes('progress')) return 2;
                         return 1;
@@ -250,7 +250,7 @@
 
     // ----- Helper Function -----
     function statusBadgeClass(status) {
-        const s = String(status ?? '').toLowerCase();
+        const s = String(status === null ? '' : status).toLowerCase();
         if (s.includes('complete')) return 'status-complete';
         if (s.includes('progress')) return 'status-progress';
         return 'status-open';
@@ -258,7 +258,7 @@
 
     // To differentiate work request & work order
     function getRecordTarget(item) {
-        const type = String(item.maintenance_type ?? '').toLowerCase();
+        const type = String(item.maintenance_type === null ? '' : item.maintenance_type).toLowerCase();
         const encodedId = encodeURIComponent(item.id);
 
         if (type.includes('wr')) {

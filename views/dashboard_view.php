@@ -2,7 +2,7 @@
 <html lang="en">
 
     <head>
-        <meta cahrset="utf-8" />
+        <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
@@ -15,12 +15,12 @@
         <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
         <link rel="stylesheet" href="<?php echo asset('assets/css/dashboard.css'); ?>">
         <link rel="stylesheet" href="<?php echo asset('assets/css/error_notification.css'); ?>">
-        <link rel="manifest" href="manifest.json">
+        <link rel="manifest" href="/asset_portal/manifest.json">
     </head>
 
     <!-- kp-dashboard-page for hide the arrow -->
     <body class="kp-body kp-dashboard-page">
-        <div class="kp-app" data-user-id="<?php echo htmlspecialchars($user['ID'] ?? '', ENT_QUOTES); ?>">
+        <div class="kp-app" data-user-id="<?php echo htmlspecialchars((isset($user['ID']) ? $user['ID'] : ''), ENT_QUOTES); ?>">
             <!-- Header -->
             <?php require __DIR__ . '/header_view.php'; ?>
 
@@ -58,6 +58,6 @@
         <script src="assets/js/lib/jquery-3.4.1.min.js"></script>
         <script src="assets/js/pwa.js"></script>
         <script src="<?php echo asset('assets/js/pages/dashboard.js'); ?>"></script>
-        <script src="<?php echo asset('assets/js/error_notification.js'); ?>"></script>
+        <script src="<?php echo asset('assets/js/notification.js'); ?>"></script>
     </body>
 </html>
