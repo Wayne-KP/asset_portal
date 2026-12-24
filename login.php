@@ -54,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errorMessage = "Login failed. Please try again.";
         } elseif (!empty($result['userData'])) {
             $u = $result['userData'];
+            session_regenerate_id(true);
 
             $_SESSION['user'] = onlyPick($u, [
                 "ID" => "ID", "user_id" => "ID",

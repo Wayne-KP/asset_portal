@@ -498,11 +498,24 @@
                     const newAmId = Number(parsed?.am_id || 0);
 
                     function completeWorkOrder() {
-                        if (!Number(refAmId)) {
+                        function finishAndRedirect() {
                             showSuccessNotification('Work request created successfully!');
                             setTimeout(function () {
                                 window.location.replace('my_work_request.php');
                             }, 1500);
+                        }
+
+                        function sendPushThenRedirect() {
+                            $.post('push/ajax.php', {
+                                action: 'notifyWr',
+                                user_id: 781,
+                                message: 'New Work Request assigned: ' + title,
+                                wr_id: newAmId
+                            }).always(finishAndRedirect);
+                        }
+
+                        if (!Number(refAmId)) {
+                            sendPushThenRedirect();
                             return;
                         }
 
@@ -531,10 +544,7 @@
                                     resetButtons();
                                     return;
                                 }
-                                showSuccessNotification('Work request created successfully!');
-                                setTimeout(function () {
-                                    window.location.replace('my_work_request.php');
-                                }, 1500);
+                                sendPushThenRedirect();
                             },
                             error: function () {
                                 showErrorNotification('An error occurred while updating work order status.');

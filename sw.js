@@ -1,3 +1,20 @@
+// Runs in the background so notifications show even when the portal is closed.
+importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
+importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
+
+// push.js passes the public Firebase settings in the address, after "?cfg=".
+if (self.location.search.indexOf('?cfg=') === 0) {
+    firebase.initializeApp(JSON.parse(decodeURIComponent(self.location.search.slice(5))));
+    firebase.messaging();
+}
+firebase.messaging();
+
+self.addEventListener('notificationclick', function (event) {
+    event.notification.close();
+    const url = (event.notification.data && event.notification.data.url) || '/';
+    event.waitUntil(clients.openWindow(url));
+});
+
 // Minimal service worker. PHP pages are session-based, so they are never cached.
 const CACHE = 'kpasset-static-v1';
 const STATIC = [

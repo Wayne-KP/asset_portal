@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/config.php';
 // Shared by every page: session setup + helper functions.
 
 const APP_DEBUG = true; // set to false in production
@@ -18,8 +19,40 @@ if (!is_dir($sessionPath)) {
 ini_set("session.save_path", $sessionPath);
 
 $secure = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on';
-session_set_cookie_params(0, '/; samesite=Lax', '', $secure, true);
+$lifetime = 400 * 24 * 60 * 60; // 400 days
+
+ini_set('session.gc_maxlifetime', $lifetime); // keep the session on the server
+
+if (PHP_VERSION_ID >= 70300) {
+    session_set_cookie_params([
+        'lifetime' => $lifetime,
+        'path'     => '/',
+        'domain'   => '',
+        'secure'   => $secure,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+} else {
+    session_set_cookie_params($lifetime, '/; samesite=Lax', '', $secure, true);
+}
+
 session_start();
+
+// Restart the 400 days every time a page is opened
+if (isset($_SESSION['user'])) {
+    if (PHP_VERSION_ID >= 70300) {
+        setcookie(session_name(), session_id(), [
+            'expires'  => time() + $lifetime,
+            'path'     => '/',
+            'domain'   => '',
+            'secure'   => $secure,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+    } else {
+        setcookie(session_name(), session_id(), time() + $lifetime, '/; samesite=Lax', '', $secure, true);
+    }
+}
 
 function jsonResponse($data) {
     header("Content-Type: application/json");

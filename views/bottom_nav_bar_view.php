@@ -30,4 +30,19 @@
     <script src="assets/js/lib/jsQR.js"></script>
     <script src="<?php echo asset('assets/js/notification.js'); ?>"></script>
     <script src="<?php echo asset('assets/js/pages/qr_scanner.js'); ?>"></script>
+
+    <!-- 1. Firebase Compat SDK (must match v10.14.1 in sw.js) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+
+    <!-- 2. Pass PHP config into the global AP object expected by push.js -->
+    <script>
+    window.AP = window.AP || {};
+    AP.fcmConfig   = <?php echo AP_FCM_WEB_CONFIG; ?>;
+    AP.fcmVapidKey = <?php echo json_encode(AP_FCM_VAPID_KEY); ?>;
+    AP.pushSwUrl   = <?php echo json_encode(AP_APP_URL . '/sw.js'); ?>;
+    </script>
+
+    <!-- 3. Load push.js last (after jQuery, Firebase, and AP) -->
+    <script src="<?php echo asset('push/push.js'); ?>"></script>
 <?php endif; ?>
